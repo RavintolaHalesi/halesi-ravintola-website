@@ -306,7 +306,7 @@ export default function HomePage() {
               <a className="heroButton" href="#reservation">
                 {t.heroButton}
               </a>
-              <a className="heroButton heroButtonSecondary" href="/menu.html">
+              <a className="heroButton heroButtonSecondary" href="/lunch-menu.html">
                 {t.heroAlaCarteButton}
               </a>
             </div>

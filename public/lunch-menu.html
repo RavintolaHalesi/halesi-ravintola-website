@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lunch Menu | Ravintola Halesi</title>
+    <style>
+      :root { --brand: #ae2108; --cream: #fff9f4; --ink: #2f211c; --border: #e4d3c5; }
+      * { box-sizing: border-box; }
+      body { margin: 0; color: var(--ink); background: #fff; font-family: Arial, Helvetica, sans-serif; }
+      a { color: inherit; text-decoration: none; }
+      .topbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 18px; min-height: 88px; padding: 10px 32px; background: #fff; box-shadow: 0 10px 28px rgba(72,39,25,.12); }
+      .topbar img { width: 68px; height: 68px; object-fit: contain; }
+      .backLink { color: var(--brand); font-weight: 700; }
+      main { max-width: 1220px; margin: 0 auto; padding: 42px 24px 56px; }
+      .intro { max-width: 760px; margin: 0 auto 32px; text-align: center; }
+      h1 { margin: 0 0 10px; font-size: clamp(2rem, 5vw, 3.5rem); }
+      p { margin: 0; color: #71544a; font-size: 1.08rem; line-height: 1.6; }
+      .menuGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+      .menuCard { overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--cream); box-shadow: 0 10px 30px rgba(72,39,25,.08); }
+      .menuCard h2 { margin: 0; padding: 17px 20px; color: var(--brand); font-size: 1.3rem; }
+      .menuCard img { display: block; width: 100%; height: auto; }
+      @media (max-width: 600px) { .topbar { padding: 8px 18px; min-height: 76px; } .topbar img { width: 56px; height: 56px; } main { padding: 30px 18px 42px; } .menuGrid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/#home" aria-label="Ravintola Halesi home"><img src="/assets/logo.png" alt="Ravintola Halesi logo" /></a>
+      <a class="backLink" href="/#home">← Back to home</a>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>Weekday Lunch Menus</h1>
+        <p>Browse Ravintola Halesi’s lunch menus for Monday through Friday. Lunch is served on weekdays from 10:30 to 15:00.</p>
+      </section>
+      <section class="menuGrid" aria-label="Weekday lunch menus">
+        <article class="menuCard"><h2>Monday</h2><img src="/assets/lunch-menu-monday.jpeg" alt="Monday lunch menu" /></article>
+        <article class="menuCard"><h2>Tuesday</h2><img src="/assets/lunch-menu-tuesday.jpeg" alt="Tuesday lunch menu" /></article>
+        <article class="menuCard"><h2>Wednesday</h2><img src="/assets/lunch-menu-wednesday.jpeg" alt="Wednesday lunch menu" /></article>
+        <article class="menuCard"><h2>Thursday</h2><img src="/assets/lunch-menu-thursday.jpeg" alt="Thursday lunch menu" /></article>
+        <article class="menuCard"><h2>Friday</h2><img src="/assets/lunch-menu-friday.jpeg" alt="Friday lunch menu" /></article>
+      </section>
+    </main>
+  </body>
+</html>

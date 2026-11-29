@@ -6,7 +6,7 @@ import ScrollReset from "./scroll-reset";
 const translations = {
   en: {
     navHome: "Home",
-    navMenu: "À la carte",
+    navMenu: "Menu",
     navReservation: "Reservation",
     navGallery: "Gallery",
     navContact: "Contact",
@@ -16,7 +16,7 @@ const translations = {
     heroText:
       "Welcome to Halesi! We bring you authentic and flavorful dishes inspired by Nepalese cuisine in a warm, cozy setting. Our restaurant is conveniently located at Hämeenkatu 27-29 in Hyvinkää just a 5-minute walk (about 400 meters) straight ahead on the same side from Willa Shopping Centre.",
     heroButton: "Reserve a Table",
-    heroAlaCarteButton: "Menu",
+    heroAlaCarteButton: "À la carte",
     heroImage: "Add your main restaurant image here",
     lunchText: "Enjoy our tasty and ever-changing lunch buffet menu on weekdays from 10:30 to 15:00.",
     lunchDiscount: "Pensioners and Students -15%",
@@ -66,7 +66,7 @@ const translations = {
   },
   fi: {
     navHome: "Etusivu",
-    navMenu: "À la carte",
+    navMenu: "Menu",
     navReservation: "Varaus",
     navGallery: "Galleria",
     navContact: "Yhteystiedot",
@@ -76,7 +76,7 @@ const translations = {
     heroText:
       "Tervetuloa Halesiin. Tarjoamme aitoja nepalilaisia makuja lampimassa ja viihtyisassa ravintolassa Hyvinkaan keskustassa, vain lyhyen kavelymatkan paassa Willa-kauppakeskuksesta.",
     heroButton: "Varaa poyta",
-    heroAlaCarteButton: "Menu",
+    heroAlaCarteButton: "À la carte",
     heroImage: "Lisaa paakuva tahan",
     lunchText: "Nauti maistuvasta ja vaihtuvasta lounaastamme arkisin klo 10.30-15.00.",
     lunchDiscount: "Eläkeläiset ja Opiskelijat -15%",
@@ -271,7 +271,7 @@ export default function HomePage() {
           <div className="navPanel">
             <nav className="nav">
               <a href="#home" onClick={() => setMobileNavOpen(false)}>{t.navHome}</a>
-              <a href="/menu.html" onClick={() => setMobileNavOpen(false)}>{t.navMenu}</a>
+              <a href="/lunch-menu.html" onClick={() => setMobileNavOpen(false)}>{t.navMenu}</a>
               <a href="#reservation" onClick={() => setMobileNavOpen(false)}>{t.navReservation}</a>
               <a href="#contact" onClick={() => setMobileNavOpen(false)}>{t.navContact}</a>
               <a href="#about" onClick={() => setMobileNavOpen(false)}>{t.navAbout}</a>
@@ -306,7 +306,7 @@ export default function HomePage() {
               <a className="heroButton" href="#reservation">
                 {t.heroButton}
               </a>
-              <a className="heroButton" href="/lunch-menu.html">
+              <a className="heroButton" href="/menu.html">
                 {t.heroAlaCarteButton}
               </a>
             </div>
@@ -470,7 +470,7 @@ export default function HomePage() {
             <div className="footerLinks">
               <h4>{t.footerQuickLinks}</h4>
               <a href="#home">{t.navHome}</a>
-              <a href="/menu.html">{t.navMenu}</a>
+              <a href="/lunch-menu.html">{t.navMenu}</a>
               <a href="#reservation">{t.navReservation}</a>
               <a href="#contact">{t.navContact}</a>
               <a href="#about">{t.navAbout}</a>

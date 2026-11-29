@@ -180,6 +180,58 @@ input {
     background: rgba(174, 33, 8, 0.12);
 }
 
+.heroButton,
+.nav a,
+.langBtn,
+.mobileMenuBtn,
+.reservationCard button,
+.footerLinks a,
+.footerContact a,
+.footerSocialList a {
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+@media (hover: hover) {
+    .heroButton:hover,
+    .reservationCard button:not(:disabled):hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(142, 28, 6, 0.24);
+    }
+
+    .nav a:hover,
+    .footerLinks a:hover,
+    .footerContact a:hover,
+    .footerSocialList a:hover,
+    .langBtn:hover,
+    .mobileMenuBtn:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.heroButton:active,
+.nav a:active,
+.langBtn:active,
+.mobileMenuBtn:active,
+.reservationCard button:not(:disabled):active,
+.footerLinks a:active,
+.footerContact a:active,
+.footerSocialList a:active {
+    transform: translateY(0) scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heroButton,
+    .nav a,
+    .langBtn,
+    .mobileMenuBtn,
+    .reservationCard button,
+    .footerLinks a,
+    .footerContact a,
+    .footerSocialList a {
+        transition: none;
+    }
+}
+
 .heroSection,
 .contentSection,
 .reservationSection,

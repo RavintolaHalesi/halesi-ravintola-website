@@ -12,6 +12,10 @@
       .topbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 18px; min-height: 88px; padding: 10px 32px; background: #fff; box-shadow: 0 10px 28px rgba(72,39,25,.12); }
       .topbar img { width: 68px; height: 68px; object-fit: contain; }
       .backLink { color: var(--brand); font-weight: 700; }
+      .topbar a { transition: transform 180ms ease, color 180ms ease; }
+      @media (hover: hover) { .topbar a:hover { transform: translateY(-2px); } }
+      .topbar a:active { transform: scale(.96); }
+      @media (prefers-reduced-motion: reduce) { .topbar a { transition: none; } }
       main { max-width: 1220px; margin: 0 auto; padding: 42px 24px 56px; }
       .intro { max-width: 760px; margin: 0 auto 32px; text-align: center; }
       h1 { margin: 0 0 10px; font-size: clamp(2rem, 5vw, 3.5rem); }

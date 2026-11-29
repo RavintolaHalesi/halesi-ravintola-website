@@ -125,6 +125,20 @@
         background: rgba(174, 33, 8, 0.12);
       }
 
+      .nav a, .langBtn, .mobileMenuBtn, .logoPanel {
+        transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+      }
+
+      @media (hover: hover) {
+        .nav a:hover, .langBtn:hover, .mobileMenuBtn:hover, .logoPanel:hover { transform: translateY(-2px); }
+      }
+
+      .nav a:active, .langBtn:active, .mobileMenuBtn:active, .logoPanel:active { transform: scale(.96); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .nav a, .langBtn, .mobileMenuBtn, .logoPanel { transition: none; }
+      }
+
       .hero {
         padding: 40px 32px 20px;
       }

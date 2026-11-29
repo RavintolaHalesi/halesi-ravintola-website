@@ -6,7 +6,7 @@ import ScrollReset from "./scroll-reset";
 const translations = {
   en: {
     navHome: "Home",
-    navMenu: "Menu",
+    navMenu: "À la carte",
     navReservation: "Reservation",
     navGallery: "Gallery",
     navContact: "Contact",
@@ -16,7 +16,7 @@ const translations = {
     heroText:
       "Welcome to Halesi! We bring you authentic and flavorful dishes inspired by Nepalese cuisine in a warm, cozy setting. Our restaurant is conveniently located at Hämeenkatu 27-29 in Hyvinkää just a 5-minute walk (about 400 meters) straight ahead on the same side from Willa Shopping Centre.",
     heroButton: "Reserve a Table",
-    heroAlaCarteButton: "À la carte",
+    heroAlaCarteButton: "Menu",
     heroImage: "Add your main restaurant image here",
     lunchText: "Enjoy our tasty and ever-changing lunch buffet menu on weekdays from 10:30 to 15:00.",
     lunchDiscount: "Pensioners and Students -15%",
@@ -66,7 +66,7 @@ const translations = {
   },
   fi: {
     navHome: "Etusivu",
-    navMenu: "Menu",
+    navMenu: "À la carte",
     navReservation: "Varaus",
     navGallery: "Galleria",
     navContact: "Yhteystiedot",
@@ -76,7 +76,7 @@ const translations = {
     heroText:
       "Tervetuloa Halesiin. Tarjoamme aitoja nepalilaisia makuja lampimassa ja viihtyisassa ravintolassa Hyvinkaan keskustassa, vain lyhyen kavelymatkan paassa Willa-kauppakeskuksesta.",
     heroButton: "Varaa poyta",
-    heroAlaCarteButton: "À la carte",
+    heroAlaCarteButton: "Menu",
     heroImage: "Lisaa paakuva tahan",
     lunchText: "Nauti maistuvasta ja vaihtuvasta lounaastamme arkisin klo 10.30-15.00.",
     lunchDiscount: "Eläkeläiset ja Opiskelijat -15%",
@@ -306,7 +306,7 @@ export default function HomePage() {
               <a className="heroButton" href="#reservation">
                 {t.heroButton}
               </a>
-              <a className="heroButton heroButtonSecondary" href="/lunch-menu.html">
+              <a className="heroButton" href="/lunch-menu.html">
                 {t.heroAlaCarteButton}
               </a>
             </div>

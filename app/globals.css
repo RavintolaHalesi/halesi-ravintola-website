@@ -256,12 +256,6 @@ input {
     color: #fff;
 }
 
-.heroButtonSecondary {
-    background: transparent;
-    color: var(--brand-dark);
-    border: 1px solid var(--brand);
-}
-
 .lunchStrip {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

@@ -178,13 +178,6 @@ function SocialIcon({ platform }) {
 export default function HomePage() {
   const [language, setLanguage] = useState("en");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [popupIndex, setPopupIndex] = useState(0);
-  const popups = [
-    {
-      src: "/assets/monday-lunch-popup-2026-08-31.jpeg",
-      alt: "Monday lunch menu"
-    }
-  ];
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem("halesi-language");
@@ -234,21 +227,6 @@ export default function HomePage() {
 
   return (
     <><ScrollReset />
-      {popupIndex < popups.length ? (
-        <div className="openingNoticeOverlay" role="dialog" aria-modal="true" aria-label={popups[popupIndex].alt}>
-          <div className="openingNoticeCard">
-            <button
-              type="button"
-              className="openingNoticeClose"
-              aria-label="Close notice"
-              onClick={() => setPopupIndex((currentIndex) => currentIndex + 1)}
-            >
-              ×
-            </button>
-            <img src={popups[popupIndex].src} alt={popups[popupIndex].alt} className="openingNoticeImage" />
-          </div>
-        </div>
-      ) : null}
       <main className="page">
       <div className="shell">
         <header className={`topbar ${mobileNavOpen ? "mobileNavOpen" : ""}`}>

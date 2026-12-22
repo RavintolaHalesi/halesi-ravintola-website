@@ -178,6 +178,7 @@ function SocialIcon({ platform }) {
 export default function HomePage() {
   const [language, setLanguage] = useState("en");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [showOpeningNotice, setShowOpeningNotice] = useState(true);
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem("halesi-language");
@@ -227,6 +228,21 @@ export default function HomePage() {
 
   return (
     <><ScrollReset />
+      {showOpeningNotice ? (
+        <div className="openingNoticeOverlay" role="dialog" aria-modal="true" aria-label="Christmas opening hours">
+          <div className="openingNoticeCard">
+            <button
+              type="button"
+              className="openingNoticeClose"
+              aria-label="Close Christmas opening hours"
+              onClick={() => setShowOpeningNotice(false)}
+            >
+              ×
+            </button>
+            <img src="/assets/christmas-opening-hours-2026.jpeg" alt="Christmas opening hours: closed December 24, 25 and 27; open December 26 from 12:00 to 21:00" className="openingNoticeImage" />
+          </div>
+        </div>
+      ) : null}
       <main className="page">
       <div className="shell">
         <header className={`topbar ${mobileNavOpen ? "mobileNavOpen" : ""}`}>

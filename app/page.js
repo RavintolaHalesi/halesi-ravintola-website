@@ -17,6 +17,7 @@ const translations = {
       "Welcome to Halesi! We bring you authentic and flavorful dishes inspired by Nepalese cuisine in a warm, cozy setting. Our restaurant is conveniently located at Hämeenkatu 27-29 in Hyvinkää just a 5-minute walk (about 400 meters) straight ahead on the same side from Willa Shopping Centre.",
     heroButton: "Reserve a Table",
     heroAlaCarteButton: "À la carte",
+    heroLunchBuffetButton: "Lounas Buffet",
     heroImage: "Add your main restaurant image here",
     lunchText: "Enjoy our tasty and ever-changing lunch buffet menu on weekdays from 10:30 to 15:00.",
     lunchDiscount: "Pensioners and Students -15%",
@@ -29,6 +30,7 @@ const translations = {
     hoursFriday: "Fri",
     hoursSaturday: "Sat",
     hoursSunday: "Sun",
+    hoursClosed: "Closed",
     comboTitle: "Momo-Chowmein Combo",
     comboText:
       "Momo Chowmein is a tasty Nepali street food combo of juicy dumplings and stir-fried noodles, served with spicy achar. Simple, flavorful, and super satisfying.",
@@ -77,6 +79,7 @@ const translations = {
       "Tervetuloa Halesiin. Tarjoamme aitoja nepalilaisia makuja lampimassa ja viihtyisassa ravintolassa Hyvinkaan keskustassa, vain lyhyen kavelymatkan paassa Willa-kauppakeskuksesta.",
     heroButton: "Varaa poyta",
     heroAlaCarteButton: "À la carte",
+    heroLunchBuffetButton: "Lounas Buffet",
     heroImage: "Lisaa paakuva tahan",
     lunchText: "Nauti maistuvasta ja vaihtuvasta lounaastamme arkisin klo 10.30-15.00.",
     lunchDiscount: "Eläkeläiset ja Opiskelijat -15%",
@@ -89,6 +92,7 @@ const translations = {
     hoursFriday: "Perjantai",
     hoursSaturday: "La",
     hoursSunday: "Su",
+    hoursClosed: "Suljettu",
     comboTitle: "Momo-Chowmein-yhdistelma",
     comboText:
       "Momo Chowmein on maukas nepalilainen katuruokayhdistelma, jossa on mehukkaita momo-nyytteja ja wokattuja nuudeleita tulisen acharin kanssa. Yksinkertainen, maukas ja tayttava.",
@@ -130,7 +134,7 @@ const openingHours = [
   { key: "hoursMonThu", value: "10:30-20:00" },
   { key: "hoursFriday", value: "10:30-21:00" },
   { key: "hoursSaturday", value: "12:00-21:00" },
-  { key: "hoursSunday", value: "12:00-19:00" }
+  { key: "hoursSunday", valueKey: "hoursClosed" }
 ];
 
 function ImagePlaceholder({ label, tone = "warm" }) {
@@ -178,7 +182,17 @@ function SocialIcon({ platform }) {
 export default function HomePage() {
   const [language, setLanguage] = useState("en");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [showOpeningNotice, setShowOpeningNotice] = useState(true);
+  const [openingNoticeIndex, setOpeningNoticeIndex] = useState(0);
+  const openingNotices = [
+    {
+      src: "/assets/new-years-opening-hours-2027.jpeg",
+      alt: "New Year's Day opening hours: January 1, 2027, from 12:00 to 18:00"
+    },
+    {
+      src: "/assets/new-opening-hours-2027.jpeg",
+      alt: "New opening hours: Sunday closed from January 1, 2027"
+    }
+  ];
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem("halesi-language");
@@ -228,18 +242,18 @@ export default function HomePage() {
 
   return (
     <><ScrollReset />
-      {showOpeningNotice ? (
-        <div className="openingNoticeOverlay" role="dialog" aria-modal="true" aria-label="Christmas opening hours">
+      {openingNoticeIndex < openingNotices.length ? (
+        <div className="openingNoticeOverlay" role="dialog" aria-modal="true" aria-label={openingNotices[openingNoticeIndex].alt}>
           <div className="openingNoticeCard">
             <button
               type="button"
               className="openingNoticeClose"
-              aria-label="Close Christmas opening hours"
-              onClick={() => setShowOpeningNotice(false)}
+              aria-label="Close notice"
+              onClick={() => setOpeningNoticeIndex((currentIndex) => currentIndex + 1)}
             >
               ×
             </button>
-            <img src="/assets/christmas-opening-hours-2026.jpeg" alt="Christmas opening hours: closed December 24, 25 and 27; open December 26 from 12:00 to 21:00" className="openingNoticeImage" />
+            <img src={openingNotices[openingNoticeIndex].src} alt={openingNotices[openingNoticeIndex].alt} className="openingNoticeImage" />
           </div>
         </div>
       ) : null}
@@ -302,6 +316,9 @@ export default function HomePage() {
               </a>
               <a className="heroButton" href="/menu.html">
                 {t.heroAlaCarteButton}
+              </a>
+              <a className="heroButton" href="/lunch-menu.html">
+                {t.heroLunchBuffetButton}
               </a>
             </div>
           </div>
@@ -385,7 +402,7 @@ export default function HomePage() {
                 {openingHours.map((item) => (
                   <p key={item.key}>
                     <span>{t[item.key]}</span>
-                    <strong>{item.value}</strong>
+                    <strong>{item.valueKey ? t[item.valueKey] : item.value}</strong>
                   </p>
                 ))}
               </div>
